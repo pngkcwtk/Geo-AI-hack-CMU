@@ -27,6 +27,8 @@ Local GIS datasets
 
 This prototype is designed as a decision-support demonstration. It already connects to local geospatial files and can calculate green coverage from real GeoTIFF pixels when an overlapping raster is available. Some outputs, such as heat score and scenario impacts, are still derived estimation models rather than final scientific measurements.
 
+Important data note: the GitHub repository intentionally excludes large local GeoTIFF/Shapefile datasets. A fresh clone can still run immediately with the sample GeoJSON and demo/derived fallback logic, but `local-real` raster results will only appear after users place compatible GeoTIFF/Shapefile datasets into the scanned data folders.
+
 ## System Components
 
 ### Frontend / Web Dashboard
@@ -296,11 +298,13 @@ Prerequisites:
 
 - Node.js 22 or newer
 - Python 3.12 or newer
-- Local GIS datasets in one or more of these folders:
+- Optional local GIS datasets in one or more of these folders:
   - `data/`
   - `Agriculture/`
   - `Burned_Area_Sentinel-2/`
   - `Rubber Tree/`
+
+The app can run without the large local datasets. In that case, `/api/datasets` may only show sample/lightweight data, and `/api/analysis` will fall back to `demo` or `derived` results instead of `local-real` GeoTIFF pixel analysis.
 
 Clone and enter the project:
 
@@ -411,6 +415,8 @@ If `data_quality` is `demo`:
 - No readable raster overlaps the selected polygon.
 - Move the polygon to an area covered by a local GeoTIFF.
 - Confirm local files exist in the scanned dataset folders.
+
+If you cloned the repository from GitHub and did not download the large GIS datasets, this behavior is expected. The GitHub version is runnable, but real raster values require local GeoTIFF/Shapefile data to be added separately.
 
 ### Requirements Files
 
