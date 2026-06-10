@@ -290,7 +290,7 @@ There are two ways to run the prototype:
 
 ### Option A: Local Development Mode
 
-Use this mode on Windows when running the frontend and backend directly from this workspace.
+Use this mode when running the frontend and backend directly from a cloned GitHub repository.
 
 Prerequisites:
 
@@ -302,25 +302,49 @@ Prerequisites:
   - `Burned_Area_Sentinel-2/`
   - `Rubber Tree/`
 
-Start the backend in one terminal:
+Clone and enter the project:
 
-```powershell
-cd C:\Users\PatnaganK\Downloads\Geo-AI-hack-CMU\backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```bash
+git clone https://github.com/<username>/urban-green-planning-ai.git
+cd urban-green-planning-ai
 ```
 
-If `.venv` does not exist yet, create it first:
+Create and install the backend Python environment:
+
+Windows PowerShell:
 
 ```powershell
-cd C:\Users\PatnaganK\Downloads\Geo-AI-hack-CMU
 python -m venv backend\.venv
 backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 ```
 
-Start the frontend in another terminal:
+macOS/Linux:
+
+```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+```
+
+Start the backend in one terminal:
+
+Windows PowerShell:
 
 ```powershell
-cd C:\Users\PatnaganK\Downloads\Geo-AI-hack-CMU\frontend
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+macOS/Linux:
+
+```bash
+cd backend
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Start the frontend in another terminal from the repository root:
+
+```powershell
+cd frontend
 npm install
 npm run dev
 ```
@@ -387,6 +411,23 @@ If `data_quality` is `demo`:
 - No readable raster overlaps the selected polygon.
 - Move the polygon to an area covered by a local GeoTIFF.
 - Confirm local files exist in the scanned dataset folders.
+
+### Requirements Files
+
+Backend Python dependencies are listed in:
+
+```text
+backend/requirements.txt
+```
+
+Frontend JavaScript dependencies are listed in:
+
+```text
+frontend/package.json
+frontend/package-lock.json
+```
+
+The repository also includes a root `requirements.txt` that points to the backend requirements for submission systems that expect a top-level Python requirements file.
 
 ## API
 
