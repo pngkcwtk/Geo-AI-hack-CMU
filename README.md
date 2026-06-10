@@ -122,7 +122,7 @@ http://127.0.0.1:3000
 
 Useful URLs:
 
-- 🖥️ Frontend: `http://127.0.0.1:3000`
+- 🖥️ Frontend: `http://localhost:3000` or `http://127.0.0.1:3000`
 - ✅ Backend health: `http://127.0.0.1:8000/health`
 - 📚 API docs: `http://127.0.0.1:8000/docs`
 - 🗂️ Dataset inventory: `http://127.0.0.1:8000/api/datasets`
