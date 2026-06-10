@@ -309,8 +309,8 @@ The app can run without the large local datasets. In that case, `/api/datasets` 
 Clone and enter the project:
 
 ```bash
-git clone https://github.com/<username>/urban-green-planning-ai.git
-cd urban-green-planning-ai
+git clone https://github.com/pngkcwtk/Geo-AI-hack-CMU.git
+cd Geo-AI-hack-CMU
 ```
 
 Create and install the backend Python environment:
