@@ -3,9 +3,6 @@
 **AI-Powered Urban Tree Planning and Climate Resilience Platform**
 
 Urban Green Planning AI is a GeoAI prototype for urban planners. It helps users select a study area, analyze green coverage from local GIS data, estimate heat risk and carbon potential, recommend tree species, and simulate tree planting scenarios through an interactive dashboard.
-
-🔗 **Repository:** https://github.com/pngkcwtk/Geo-AI-hack-CMU
-
 ---
 
 ## ✨ Key Features
