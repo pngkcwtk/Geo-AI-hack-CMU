@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "name": "sample-study-area",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Demo urban planning district",
+        "city": "Chiang Mai"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [98.955, 18.775],
+            [98.997, 18.775],
+            [98.997, 18.81],
+            [98.955, 18.81],
+            [98.955, 18.775]
+          ]
+        ]
+      }
+    }
+  ]
+}

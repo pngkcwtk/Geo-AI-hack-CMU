@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: urban_green
+      POSTGRES_USER: urban
+      POSTGRES_PASSWORD: urban
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U urban -d urban_green"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://urban:urban@db:5432/urban_green
+      DATA_ROOTS: /data,/workspace/Agriculture,/workspace/Burned_Area_Sentinel-2,/workspace/Rubber Tree
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data:ro
+      - ./Agriculture:/workspace/Agriculture:ro
+      - ./Burned_Area_Sentinel-2:/workspace/Burned_Area_Sentinel-2:ro
+      - ./Rubber Tree:/workspace/Rubber Tree:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgis-data:

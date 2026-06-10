@@ -1,0 +1,38 @@
+node_modules/
+.next/
+.venv/
+frontend/node_modules/
+frontend/.next/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.env
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Large local datasets and archives should not be pushed to GitHub.
+*.zip
+*.tif
+*.tiff
+*.tfw
+*.ovr
+*.aux.xml
+*.shp
+*.shx
+*.dbf
+*.sbn
+*.sbx
+*.prj
+*.cpg
+Agriculture/
+Burned_Area_Sentinel-2/
+Rubber Tree/
+
+# Keep lightweight sample data only.
+!data/
+!data/sample-study-area.geojson
