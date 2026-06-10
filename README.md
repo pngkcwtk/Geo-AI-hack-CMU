@@ -115,7 +115,7 @@ npm run dev
 ### 4. Open App
 
 ```text
-http://127.0.0.1:3000
+http://localhost:3000/
 ```
 
 Useful URLs:
