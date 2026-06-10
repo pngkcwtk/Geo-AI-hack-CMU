@@ -36,3 +36,4 @@ Rubber Tree/
 # Keep lightweight sample data only.
 !data/
 !data/sample-study-area.geojson
+presentation.pdf
